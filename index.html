@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DBMS CRUD Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>DBMS CRUD Simulator</h1>
+</header>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="left-panel">
+
+<h2>Create Table Schema</h2>
+
+<input id="tableName" placeholder="Table Name">
+
+<div class="row">
+<input id="columnInput" placeholder="Column Name">
+<button onclick="addColumn()">Add Column</button>
+</div>
+
+<div id="columns"></div>
+
+<select id="pkSelect">
+<option value="">Select Primary Key</option>
+</select>
+
+<button onclick="createTable()">Create Table</button>
+
+<hr>
+
+<div id="crudSection" style="display:none">
+
+<h2>Add Record</h2>
+<div id="recordInputs"></div>
+
+<button onclick="insertRecord()">Insert</button>
+
+<hr>
+
+<input id="searchBox" placeholder="Search by PK" onkeyup="searchRecord()">
+
+<table id="dataTable">
+<thead></thead>
+<tbody></tbody>
+</table>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+
+<h2>SQL Console</h2>
+<pre id="sqlConsole">-- SQL queries will appear here</pre>
+
+</div>
+
+</div>
+
+<div id="toast">Record Deleted (Undo)</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
